@@ -1,0 +1,62 @@
+@startuml
+title Online Cake Shop - Class Diagram
+class Customer {
+  - customerId: String
+  - name: String
+  - email: String
+  + register()
+  + placeOrder()
+}
+class Cake {
+  - cakeId: String
+  - name: String
+  - price: Decimal
+  - available: Boolean
+  + updateAvailability()
+}
+class Cart {
+  - cartId: String
+  + addItem()
+  + removeItem()
+  + calculateTotal(): Decimal
+}
+class CartItem {
+  - quantity: Integer
+  - unitPrice: Decimal
+  + subtotal(): Decimal
+}
+class Order {
+  - orderId: String
+  - status: OrderStatus
+  - totalAmount: Decimal
+  - deliveryDate: Date
+  + confirm()
+  + cancel()
+}
+class OrderItem {
+  - quantity: Integer
+  - unitPrice: Decimal
+  + subtotal(): Decimal
+}
+class Payment {
+  - paymentId: String
+  - amount: Decimal
+  - status: PaymentStatus
+  + authorize()
+  + refund()
+}
+class Delivery {
+  - deliveryId: String
+  - address: String
+  - deliveryWindow: String
+  + schedule()
+}
+Customer "1" -- "0..1" Cart : owns
+Cart "1" *-- "1..*" CartItem
+CartItem "*" --> "1" Cake
+Customer "1" -- "0..*" Order : places
+Order "1" *-- "1..*" OrderItem
+OrderItem "*" --> "1" Cake
+Order "1" -- "0..1" Payment
+Order "1" -- "1" Delivery
+@enduml

@@ -1,0 +1,18 @@
+<mxfile host="app.diagrams.net">
+<diagram name="Repair Shop ERD">
+<mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" page="1" pageWidth="1600" pageHeight="1000">
+<root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="e2" value="CUSTOMER&#xa;PK customer_id&#xa;first_name&#xa;last_name&#xa;email (UQ)&#xa;phone" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=16;spacing=8;" vertex="1" parent="1"><mxGeometry x="80" y="100" width="300" height="210" as="geometry"/></mxCell>
+<mxCell id="e3" value="DEVICE&#xa;PK device_id&#xa;FK customer_id&#xa;device_type&#xa;brand&#xa;model&#xa;serial_number" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=16;spacing=8;" vertex="1" parent="1"><mxGeometry x="420" y="100" width="300" height="238" as="geometry"/></mxCell>
+<mxCell id="e4" value="REPAIR_ORDER&#xa;PK repair_order_id&#xa;FK device_id&#xa;FK technician_id&#xa;opened_date&#xa;completed_date&#xa;status&#xa;problem_description&#xa;labor_hours" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=16;spacing=8;" vertex="1" parent="1"><mxGeometry x="800" y="100" width="300" height="294" as="geometry"/></mxCell>
+<mxCell id="e5" value="TECHNICIAN&#xa;PK technician_id&#xa;full_name&#xa;specialty&#xa;hourly_rate" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=16;spacing=8;" vertex="1" parent="1"><mxGeometry x="1220" y="100" width="300" height="182" as="geometry"/></mxCell>
+<mxCell id="e6" value="PART&#xa;PK part_id&#xa;part_name&#xa;unit_cost&#xa;unit_price" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=16;spacing=8;" vertex="1" parent="1"><mxGeometry x="80" y="560" width="300" height="182" as="geometry"/></mxCell>
+<mxCell id="e7" value="REPAIR_ORDER_PART&#xa;PK/FK repair_order_id&#xa;PK/FK part_id&#xa;quantity" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=16;spacing=8;" vertex="1" parent="1"><mxGeometry x="470" y="560" width="300" height="154" as="geometry"/></mxCell>
+<mxCell id="e8" value="INVOICE&#xa;PK invoice_id&#xa;FK/UQ repair_order_id&#xa;invoice_date&#xa;labor_amount&#xa;parts_amount&#xa;tax_amount&#xa;total_amount&#xa;payment_status" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=16;spacing=8;" vertex="1" parent="1"><mxGeometry x="960" y="560" width="300" height="294" as="geometry"/></mxCell>
+<mxCell id="r20" value="1 : M owns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=15;" edge="1" parent="1" source="e2" target="e3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="r21" value="1 : M has" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=15;" edge="1" parent="1" source="e3" target="e4"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="r22" value="1 : M assigned" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=15;" edge="1" parent="1" source="e5" target="e4"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="r23" value="1 : M" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=15;" edge="1" parent="1" source="e4" target="e7"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="r24" value="1 : M" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=15;" edge="1" parent="1" source="e6" target="e7"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="r25" value="1 : 1 invoice" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=15;" edge="1" parent="1" source="e4" target="e8"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

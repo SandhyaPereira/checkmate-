@@ -1,0 +1,30 @@
+Q1 - Revenue per technician
+full_name | revenue
+-------------------
+Jordan Lee | 864.75
+Taylor Brooks | 714.41
+Casey Morgan | 466.48
+Riley Chen | 282.23
+
+Q2 - Most repaired device type
+device_type | completed_repairs
+-------------------------------
+Laptop | 4
+
+Q3 - Average turnaround by device type
+device_type | avg_turnaround_days
+---------------------------------
+Phone | 2.0
+Tablet | 3.5
+Laptop | 4.5
+
+Q4 - Invoice aggregates
+invoice_count | total_revenue | avg_invoice | max_invoice | min_invoice
+-----------------------------------------------------------------------
+10 | 2327.87 | 232.79 | 359.44 | 97.98
+
+Q5 - Above-average customer spend
+customer_name | customer_spend
+------------------------------
+Mia Johnson | 625.69
+Ava Patel | 337.04

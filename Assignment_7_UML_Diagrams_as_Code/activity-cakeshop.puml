@@ -1,0 +1,36 @@
+@startuml
+title Online Cake Shop - Place Order Activity
+start
+:Browse cake catalog;
+:Select cake;
+if (Cake available?) then (Yes)
+  :Add cake to cart;
+else (No)
+  :Show unavailable message;
+  stop
+endif
+:Enter delivery details;
+:Review order;
+fork
+  :Validate delivery address;
+fork again
+  :Calculate order total and taxes;
+end fork
+if (Order valid?) then (Yes)
+  :Choose payment method;
+  :Process payment;
+  if (Payment successful?) then (Yes)
+    fork
+      :Create confirmed order;
+    fork again
+      :Generate receipt;
+    end fork
+    :Send order confirmation;
+  else (No)
+    :Show payment failure;
+  endif
+else (No)
+  :Show validation errors;
+endif
+stop
+@enduml

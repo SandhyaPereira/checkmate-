@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+ xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+ xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+ xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+ id="Definitions_1" targetNamespace="http://example.com/jrp">
+  <bpmn:process id="Process_ApplyForJob" name="JRP Apply for Job" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Candidate" name="Candidate">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Search</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Apply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Resume</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Confirm</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_System" name="System">
+        <bpmn:flowNodeRef>Task_Validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Create</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Error</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Employer" name="Employer">
+        <bpmn:flowNodeRef>Task_View</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_1</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Application started"/>
+    <bpmn:task id="Task_Search" name="Search and select job"/>
+    <bpmn:task id="Task_Apply" name="Choose Apply"/>
+    <bpmn:task id="Task_Resume" name="Select or upload resume"/>
+    <bpmn:task id="Task_Confirm" name="Confirm application"/>
+    <bpmn:task id="Task_Validate" name="Validate open job, resume, and duplicate application"/>
+    <bpmn:exclusiveGateway id="Gateway_Valid" name="Validation passed?"/>
+    <bpmn:task id="Task_Create" name="Create application"/>
+    <bpmn:task id="Task_Notify" name="Send confirmation"/>
+    <bpmn:task id="Task_Error" name="Show validation error"/>
+    <bpmn:task id="Task_View" name="Employer views application"/>
+    <bpmn:endEvent id="EndEvent_1" name="Application available to employer"/>
+    <bpmn:sequenceFlow id="F1" sourceRef="StartEvent_1" targetRef="Task_Search"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="Task_Search" targetRef="Task_Apply"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="Task_Apply" targetRef="Task_Resume"/>
+    <bpmn:sequenceFlow id="F4" sourceRef="Task_Resume" targetRef="Task_Confirm"/>
+    <bpmn:sequenceFlow id="F5" sourceRef="Task_Confirm" targetRef="Task_Validate"/>
+    <bpmn:sequenceFlow id="F6" sourceRef="Task_Validate" targetRef="Gateway_Valid"/>
+    <bpmn:sequenceFlow id="F7" name="Yes" sourceRef="Gateway_Valid" targetRef="Task_Create"/>
+    <bpmn:sequenceFlow id="F8" name="No" sourceRef="Gateway_Valid" targetRef="Task_Error"/>
+    <bpmn:sequenceFlow id="F9" sourceRef="Task_Create" targetRef="Task_Notify"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="Task_Notify" targetRef="Task_View"/>
+    <bpmn:sequenceFlow id="F11" sourceRef="Task_View" targetRef="EndEvent_1"/>
+    <bpmn:sequenceFlow id="F12" sourceRef="Task_Error" targetRef="Task_Resume"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_ApplyForJob">
+      <bpmndi:BPMNShape id="Lane_Candidate_di" bpmnElement="Lane_Candidate"><dc:Bounds x="100" y="100" width="1500" height="220"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System"><dc:Bounds x="100" y="320" width="1500" height="220"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Employer_di" bpmnElement="Lane_Employer"><dc:Bounds x="100" y="540" width="1500" height="220"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1"><dc:Bounds x="170" y="190" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Search_di" bpmnElement="Task_Search"><dc:Bounds x="250" y="160" width="160" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Apply_di" bpmnElement="Task_Apply"><dc:Bounds x="460" y="160" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Resume_di" bpmnElement="Task_Resume"><dc:Bounds x="630" y="160" width="170" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Confirm_di" bpmnElement="Task_Confirm"><dc:Bounds x="850" y="160" width="150" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Validate_di" bpmnElement="Task_Validate"><dc:Bounds x="1080" y="380" width="220" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Valid_di" bpmnElement="Gateway_Valid" isMarkerVisible="true"><dc:Bounds x="980" y="395" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Create_di" bpmnElement="Task_Create"><dc:Bounds x="760" y="380" width="160" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Notify_di" bpmnElement="Task_Notify"><dc:Bounds x="540" y="380" width="160" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Error_di" bpmnElement="Task_Error"><dc:Bounds x="320" y="380" width="160" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_View_di" bpmnElement="Task_View"><dc:Bounds x="760" y="600" width="180" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1_di" bpmnElement="EndEvent_1"><dc:Bounds x="1020" y="622" width="36" height="36"/></bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

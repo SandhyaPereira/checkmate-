@@ -1,0 +1,72 @@
+@startuml
+title Job Recruitment Portal - Class Diagram
+abstract class User {
+  - userId: String
+  - name: String
+  - email: String
+  - status: UserStatus
+  + login()
+  + updateProfile()
+}
+class Candidate {
+  - headline: String
+  + searchJobs()
+  + applyForJob()
+  + trackApplications()
+}
+class Employer {
+  - companyName: String
+  + createJob()
+  + publishJob()
+  + reviewApplications()
+}
+class Referrer {
+  + referCandidate()
+  + trackReferrals()
+}
+class SuperAdmin {
+  + suspendUser()
+  + manageMasterData()
+  + viewAuditLog()
+}
+class Job {
+  - jobId: String
+  - title: String
+  - location: String
+  - status: JobStatus
+  - closingDate: Date
+  + publish()
+  + close()
+}
+class Resume {
+  - resumeId: String
+  - fileName: String
+  - uploadedAt: DateTime
+  + validate()
+}
+class Application {
+  - applicationId: String
+  - appliedAt: DateTime
+  - status: ApplicationStatus
+  + submit()
+  + updateStatus()
+}
+class Referral {
+  - referralId: String
+  - note: String
+  - status: ReferralStatus
+  + submit()
+}
+User <|-- Candidate
+User <|-- Employer
+User <|-- Referrer
+User <|-- SuperAdmin
+Employer "1" -- "0..*" Job : posts
+Candidate "1" -- "0..*" Resume : owns
+Candidate "1" -- "0..*" Application : submits
+Job "1" -- "0..*" Application : receives
+Application "*" --> "1" Resume : uses
+Referrer "1" -- "0..*" Referral : creates
+Referral "*" --> "1" Job
+Referral "*" --> "1" Candidate
+@enduml

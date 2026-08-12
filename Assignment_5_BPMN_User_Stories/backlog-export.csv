@@ -1,0 +1,13 @@
+Epic/Theme,Story ID,Story,Priority,Story Points
+JRP - Registration,JRP-01,Candidate registration,High,3
+JRP - Job Posting,JRP-02,Publish a job,High,5
+JRP - Search & Apply,JRP-03,Search open jobs,High,3
+JRP - Search & Apply,JRP-04,Apply for a job,High,5
+JRP - Search & Apply,JRP-05,Track application status,Medium,3
+JRP - Referrals,JRP-06,Refer a candidate,Medium,5
+JRP - Administration,JRP-07,Suspend a user account,Medium,3
+Cake Shop - Ordering,CAKE-01,Browse cakes,High,2
+Cake Shop - Ordering,CAKE-02,Add cake to cart,High,2
+Cake Shop - Ordering,CAKE-03,Place order,High,5
+Cake Shop - Ordering,CAKE-04,Pay for order,High,5
+Cake Shop - Ordering,CAKE-05,View delivery schedule,Medium,2

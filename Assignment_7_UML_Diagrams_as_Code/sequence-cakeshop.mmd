@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor Customer
+    participant UI as Cake Shop UI
+    participant Catalog as Catalog Service
+    participant Order as Order Service
+    participant Pay as Payment Gateway
+    participant Notify as Notification Service
+
+    Customer->>UI: Browse cakes
+    UI->>Catalog: getAvailableCakes()
+    Catalog-->>UI: cake list
+    Customer->>UI: Select cake and quantity
+    Customer->>UI: Enter delivery details
+    Customer->>UI: Confirm order
+    UI->>Order: createPendingOrder(cart, delivery)
+    Order-->>UI: orderId + amount
+    UI->>Pay: authorizePayment(orderId, amount)
+    alt Payment approved
+        Pay-->>UI: paymentSuccess(transactionId)
+        UI->>Order: markPaid(orderId, transactionId)
+        Order->>Notify: sendReceiptAndConfirmation(orderId)
+        Notify-->>Customer: Receipt and order confirmation
+        UI-->>Customer: Show confirmed order
+    else Payment declined
+        Pay-->>UI: paymentFailure(reason)
+        UI-->>Customer: Show payment failure and retry option
+    end

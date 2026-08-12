@@ -1,0 +1,33 @@
+@startuml
+title Job Recruitment Portal - Apply for Job Activity
+start
+:Candidate searches jobs;
+:Select job;
+if (Job open?) then (Yes)
+  :View job details;
+else (No)
+  :Show closed-job message;
+  stop
+endif
+:Choose Apply;
+:Select or upload resume;
+fork
+  :Validate candidate profile;
+fork again
+  :Validate resume;
+fork again
+  :Check duplicate application;
+end fork
+if (Validation passed?) then (Yes)
+  :Submit application;
+  fork
+    :Create application record;
+  fork again
+    :Notify employer;
+  end fork
+  :Show candidate confirmation;
+else (No)
+  :Display validation error;
+endif
+stop
+@enduml

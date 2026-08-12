@@ -1,0 +1,26 @@
+sequenceDiagram
+    actor Candidate
+    participant UI as JRP Web UI
+    participant Jobs as Job Service
+    participant App as Application Service
+    participant Files as Resume Service
+    participant Notify as Notification Service
+    actor Employer
+
+    Candidate->>UI: Search and select job
+    UI->>Jobs: getJob(jobId)
+    Jobs-->>UI: open job details
+    Candidate->>UI: Click Apply
+    Candidate->>UI: Select/upload resume
+    UI->>Files: validateResume(file)
+    Files-->>UI: resume valid
+    UI->>App: checkDuplicate(candidateId, jobId)
+    App-->>UI: no duplicate
+    Candidate->>UI: Confirm application
+    UI->>App: submitApplication(candidateId, jobId, resumeId)
+    App-->>UI: applicationId
+    App->>Notify: sendCandidateConfirmation(applicationId)
+    Notify-->>Candidate: Confirmation
+    App->>Notify: sendEmployerNotification(applicationId)
+    Notify-->>Employer: New application notification
+    UI-->>Candidate: Show submitted status

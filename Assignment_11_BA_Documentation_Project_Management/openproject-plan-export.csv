@@ -1,0 +1,12 @@
+ID,Work Package,Owner,Start,Finish,Milestone/Sprint,Status
+P1,Scope & SRS baseline,BA / PO,2026-08-10,2026-08-14,Scope baseline,Done
+P2,UX + architecture,UX / Tech,2026-08-17,2026-08-21,UX & architecture,Done
+S1-1,Registration,Team,2026-08-24,2026-09-04,Sprint 1,In Progress
+S1-2,Candidate profile,Team,2026-08-24,2026-09-04,Sprint 1,In Progress
+S2-1,Employer job posting,Team,2026-09-07,2026-09-18,Sprint 2,Planned
+S2-2,Job search & filter,Team,2026-09-07,2026-09-18,Sprint 2,Planned
+S3-1,Application workflow,Team,2026-09-21,2026-10-02,Sprint 3,Planned
+S3-2,Referral workflow,Team,2026-09-21,2026-10-02,Sprint 3,Planned
+S4-1,Admin & audit,Team,2026-10-05,2026-10-16,Sprint 4,Planned
+S4-2,CR-001 retraction,Team,2026-10-05,2026-10-16,Sprint 4,Approved
+R1,UAT & release,Team / Users,2026-10-19,2026-10-30,Release,Planned
