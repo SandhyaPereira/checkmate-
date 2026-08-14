@@ -1,0 +1,14 @@
+meta {
+  name: GET Post 1
+  type: http
+  seq: 1
+}
+get {
+  url: https://jsonplaceholder.typicode.com/posts/1
+  body: none
+  auth: none
+}
+assert {
+  res.status: eq 200
+  res.body.id: eq 1
+}
